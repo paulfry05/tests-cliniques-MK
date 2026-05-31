@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tests Kiné">
+<meta name="theme-color" content="#2A5F8F">
+<meta name="description" content="Tests cliniques orthopédiques pour kinésithérapeutes">
+<title>Tests Cliniques Kiné</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIgZmlsbD0iIzJBNUY4RiIvPjx0ZXh0IHg9IjI1NiIgeT0iMzIwIiBmb250LXNpemU9IjI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIiBmaWxsPSJ3aGl0ZSI+KzwvdGV4dD48dGV4dCB4PSIyNTYiIHk9IjQzMCIgZm9udC1zaXplPSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC43KSIgZm9udC13ZWlnaHQ9IjMwMCI+S0lORTwvdGV4dD48L3N2Zz4=">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--surface:#fff;--surface2:#F0EDE6;--border:rgba(0,0,0,.09);--border2:rgba(0,0,0,.14);--text:#1A1916;--text2:#6B6860;--text3:#9B9890;--accent:#2A5F8F;--accent-bg:#EAF1F8;--accent-text:#1A4A72;--green:#1A6B47;--green-bg:#E8F5EE;--amber:#8A5A0A;--amber-bg:#FDF3E0;--coral:#7A3020;--coral-bg:#F8EDEA;--r:10px;--rsm:6px;--sh:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;overflow-x:hidden}
+
+/* ── DESKTOP ── */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:20}
+.sidebar-brand{padding:calc(20px + var(--safe-top)) 20px 16px;border-bottom:1px solid var(--border)}
+.brand-logo{font-family:'DM Serif Display',serif;font-size:18px;line-height:1.2}.brand-logo span{color:var(--accent)}
+.brand-sub{font-size:10px;color:var(--text3);margin-top:3px;font-weight:300;letter-spacing:.05em;text-transform:uppercase}
+.sidebar-search{padding:12px 14px;border-bottom:1px solid var(--border);position:relative}
+.sidebar-search input{width:100%;padding:8px 10px 8px 32px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none}
+.sidebar-search input:focus{border-color:var(--accent)}
+.sidebar-search svg{position:absolute;left:24px;top:50%;transform:translateY(-6px);opacity:.4;pointer-events:none}
+.sidebar-nav{flex:1;padding:8px 0}
+.nav-section{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;padding:14px 20px 5px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 20px;cursor:pointer;font-size:13px;color:var(--text2);border-left:3px solid transparent;transition:all .15s;line-height:1.3}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--accent-bg);color:var(--accent-text);border-left-color:var(--accent);font-weight:500}
+.nav-item .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;flex-shrink:0}
+.nav-count{margin-left:auto;font-size:11px;background:var(--surface2);color:var(--text3);padding:1px 7px;border-radius:99px}
+.nav-item.active .nav-count{background:rgba(42,95,143,.12);color:var(--accent-text)}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);font-weight:300;line-height:1.6}
+.main{margin-left:240px;padding:32px 36px 80px;max-width:980px}
+.page-header{margin-bottom:24px}
+.page-title{font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:5px}
+.page-title em{font-style:italic;color:var(--accent)}
+.page-subtitle{font-size:14px;color:var(--text2);font-weight:300}
+.stats-bar{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:var(--rsm);padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:13px;box-shadow:var(--sh)}
+.stat-pill strong{font-size:18px;font-weight:600;color:var(--accent);font-family:'DM Serif Display',serif}
+.stat-pill span{color:var(--text2)}
+
+/* ── PATHO BLOCKS ── */
+.patho-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh);transition:box-shadow .2s}
+.patho-block:hover{box-shadow:0 2px 8px rgba(0,0,0,.09),0 8px 24px rgba(0,0,0,.07)}
+.patho-header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;cursor:pointer;user-select:none;transition:background .15s}
+.patho-header:hover{background:var(--bg)}
+.patho-header-left{display:flex;align-items:center;gap:10px}
+.patho-icon{width:30px;height:30px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.icon-ms{background:#EAF1F8}.icon-mi{background:#E8F5EE}.icon-tr{background:#FDF3E0}
+.patho-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.patho-sub{font-size:11px;color:var(--text3);font-weight:400;margin-top:1px}
+.patho-hr{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:500}
+.badge-blue{background:var(--accent-bg);color:var(--accent-text)}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}
+.chevron{width:16px;height:16px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+.chevron.open{transform:rotate(180deg)}
+.tests-table{border-top:1px solid var(--border)}
+.table-head{display:grid;grid-template-columns:170px 1fr 1fr;padding:7px 18px;background:var(--bg);font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--border)}
+.test-row{display:grid;grid-template-columns:170px 1fr 1fr;padding:11px 18px;border-bottom:1px solid var(--border);align-items:start;gap:12px;transition:background .1s}
+.test-row:last-child{border-bottom:none}
+.test-row:hover{background:#FAFAF8}
+.test-name{font-weight:600;font-size:13px;color:var(--text)}
+.test-desc{font-size:12px;color:var(--text2);line-height:1.55}
+.test-pos{font-size:11px;color:var(--green);line-height:1.5;font-weight:500}
+.region-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:18px 0 8px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-state p{font-size:14px;margin-top:10px}
+
+/* ── MOBILE BOTTOM NAV ── */
+.mobile-header{display:none}
+.bottom-nav{display:none}
+
+/* ── MOBILE ── */
+@media(max-width:700px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:0 0 calc(80px + var(--safe-bot))}
+  .mobile-header{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--border);padding:calc(12px + var(--safe-top)) 16px 12px;position:sticky;top:0;z-index:30;gap:10px}
+  .mobile-title{font-family:'DM Serif Display',serif;font-size:16px}
+  .mobile-title em{color:var(--accent);font-style:italic}
+  .mobile-search-wrap{position:relative;flex:1}
+  .mobile-search-wrap input{width:100%;padding:8px 10px 8px 30px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none}
+  .mobile-search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+  .content-area{padding:16px 12px 0}
+  .stats-bar{margin-bottom:16px}
+  .stat-pill{padding:6px 10px}
+  .patho-header{padding:12px 14px}
+  .tests-table{overflow-x:auto}
+  .table-head,.test-row{grid-template-columns:130px 1fr;min-width:0}
+  .table-head span:last-child,.test-row .test-pos{display:none}
+  .test-row{padding:10px 14px}
+  .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding-bottom:var(--safe-bot);z-index:30}
+  .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;cursor:pointer;font-size:10px;color:var(--text3);font-weight:500;transition:color .15s;border:none;background:none;font-family:'DM Sans',sans-serif}
+  .bnav-item.active{color:var(--accent)}
+  .bnav-icon{font-size:20px;line-height:1}
+  .page-header{padding:16px 12px 0;margin-bottom:14px}
+  .page-title{font-size:22px}
+}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+</style>
+</head>
+<body>
+
+<!-- MOBILE HEADER -->
+<header class="mobile-header" id="mobile-header">
+  <div class="mobile-title" id="mobile-title">Tests <em>Kiné</em></div>
+  <div class="mobile-search-wrap">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search-mobile" placeholder="Rechercher…" oninput="onSearch(this.value,'mobile')" />
+  </div>
+</header>
+
+<div class="layout">
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">Tests <span>Cliniques</span></div>
+      <div class="brand-sub">Kinésithérapie Orthopédique</div>
+    </div>
+    <div class="sidebar-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-desktop" placeholder="Rechercher…" oninput="onSearch(this.value,'desktop')" />
+    </div>
+    <nav class="sidebar-nav" id="sidenav"></nav>
+    <div class="sidebar-footer">Usage clinique uniquement<br>Masso-kinésithérapie orthopédique</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main-content">
+    <div class="page-header" id="page-header">
+      <div class="page-title" id="page-title">Membre <em>supérieur</em></div>
+      <div class="page-subtitle" id="page-subtitle">Épaule · Coude · Poignet · Main</div>
+    </div>
+    <div class="stats-bar" id="stats-bar"></div>
+    <div class="content-area" id="content"></div>
+  </main>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" id="bottom-nav"></nav>
+
+<script>
+const DB={
+  "Membre supérieur":{color:"blue",icon:"💪",iconClass:"icon-ms",badge:"badge-blue",subtitle:"Épaule · Coude · Poignet · Main",pathologies:{
+    "Épaule — Conflit sous-acromial / Coiffe":[
+      {n:"Neer",d:"Flexion passive bras en pronation, stabilisation omoplate",p:"Douleur sous-acromiale reproductible"},
+      {n:"Hawkins-Kennedy",d:"Flexion 90° + rotation interne passive",p:"Douleur sous-acromiale"},
+      {n:"Yocum",d:"Main ipsilatérale sur épaule controlatérale, élévation coude",p:"Douleur sous-acromiale"},
+      {n:"Painful arc",d:"Abduction active 60–120°",p:"Douleur dans l'arc"},
+      {n:"Jobe (sus-épineux)",d:"Abduction 90°, RI (pouce vers sol), résistance",p:"Douleur/faiblesse = sus-épineux"},
+      {n:"Gerber (sous-scapulaire)",d:"Main dans le dos, patient maintient",p:"Incapacité = rupture sous-scapulaire"},
+      {n:"Napoléon",d:"Pression abdomen, comparaison flexion poignet",p:"Flexion compens. = sous-scapulaire"},
+      {n:"Patte (infra-épineux)",d:"Coude 90°, RE contre résistance",p:"Faiblesse RE = infra-épineux/petit rond"},
+      {n:"Drop arm test",d:"Abduction passive 90°, relâchement",p:"Chute bras = rupture coiffe"},
+      {n:"Speed",d:"Flexion épaule 60°, coude tendu, supination, résistance",p:"Douleur bicipitale = biceps LPS"},
+      {n:"Yergason",d:"Coude 90°, supination contre résistance",p:"Douleur gouttière bicipitale"},
+    ],
+    "Épaule — Instabilité gléno-humérale":[
+      {n:"Appréhension antérieure",d:"Abduction 90°, RE progressive, décubitus dorsal",p:"Appréhension = instabilité ant."},
+      {n:"Recentrage (Jobe relocation)",d:"Pression postérieure sur tête humérale",p:"Diminution symptômes"},
+      {n:"Sulcus sign",d:"Traction axiale vers le bas sur bras pendant",p:"> 1 cm = instabilité inférieure"},
+      {n:"Tiroir ant. / post.",d:"Translation de la tête humérale",p:"Translation anormale > côté sain"},
+      {n:"Load and shift",d:"Charge axiale + translation A/P",p:"Translation excessive"},
+    ],
+    "Épaule — Acromio-claviculaire":[
+      {n:"Cross-body adduction",d:"Adduction horizontale 90° flexion",p:"Douleur AC"},
+      {n:"O'Brien",d:"Flexion 90°, RE puis RI, résistance",p:"Douleur profonde RI = SLAP ou AC"},
+      {n:"Compression AC",d:"Pression directe sur art. AC",p:"Douleur locale"},
+    ],
+    "Épaule — SLAP / Labrum":[
+      {n:"O'Brien (SLAP)",d:"Flexion 90°, adduction 15°, RI vs RE résistée",p:"Douleur RI > RE = SLAP"},
+      {n:"Biceps load test II",d:"Abduction 120°, RE, flexion coude résistée",p:"Augmentation douleur = SLAP"},
+      {n:"Clunk test",d:"Rotation + extension + pression axiale",p:"Clunk = déchirure labrum"},
+      {n:"Compression-rotation",d:"Compression axiale + rotation",p:"Clic ou douleur = labrum"},
+    ],
+    "Coude — Épicondylalgie latérale":[
+      {n:"Cozen",d:"Extension poignet résistée, coude tendu",p:"Douleur épicondyle latéral"},
+      {n:"Mill",d:"Extension passive coude, poignet en flexion+pronation",p:"Douleur épicondyle latéral"},
+      {n:"Maudsley (majeur)",d:"Extension résistée du majeur, coude tendu",p:"Douleur épicondyle latéral"},
+      {n:"Chair test",d:"Soulever chaise en pronation",p:"Douleur épicondyle latéral"},
+    ],
+    "Coude — Épicondylalgie médiale":[
+      {n:"Flexion poignet résistée",d:"Flexion résistée poignet en supination",p:"Douleur épitrochlée"},
+      {n:"Palpation épitrochlée",d:"Pression directe sur épitrochlée",p:"Douleur reproductible"},
+    ],
+    "Coude — Instabilité ligamentaire":[
+      {n:"Valgus stress",d:"Stress valgus coude 20–30° flexion",p:"Douleur/laxité = LCM"},
+      {n:"Moving valgus stress",d:"Valgus continu, flexion-extension",p:"Douleur 70–120° = LCM"},
+      {n:"Lateral pivot shift",d:"Rotation + compression axiale + valgus",p:"Clic/appréhension = LUCL"},
+    ],
+    "Poignet — Canal carpien":[
+      {n:"Phalen",d:"Flexion passive max. deux poignets 60s",p:"Paresthésies territoire médian"},
+      {n:"Phalen inversé",d:"Extension max. deux poignets 60s",p:"Paresthésies territoire médian"},
+      {n:"Tinel au poignet",d:"Percussion légère sur canal carpien",p:"Paresthésies en aval"},
+      {n:"Durkan (compression)",d:"Pression bipolaire sur canal 30s",p:"Paresthésies territoire médian"},
+      {n:"Flick test",d:"Patient secoue la main",p:"Soulagement = évocateur"},
+    ],
+    "Poignet — De Quervain":[
+      {n:"Finkelstein",d:"Pouce en flexion dans poing, déviation ulnaire passive",p:"Douleur styloïde radiale"},
+      {n:"Eichhoff",d:"Poing serré sur pouce, déviation ulnaire active",p:"Douleur 1er compartiment"},
+    ],
+    "Poignet — TFCC / Instabilité":[
+      {n:"Watson (scaphoïde)",d:"Pression scaphoïde + déviation rad.→uln.",p:"Clunk = instabilité scapho-lunaire"},
+      {n:"TFCC compression",d:"Compression + déviation ulnaire + rotation",p:"Douleur ulnaire"},
+      {n:"Press test",d:"Appui sur accoudoir pour se lever",p:"Douleur ulnaire = TFCC"},
+      {n:"Piano key sign",d:"Pression sur tête ulnaire",p:"Ressaut/douleur = DRUJ"},
+    ],
+  }},
+  "Membre inférieur":{color:"green",icon:"🦵",iconClass:"icon-mi",badge:"badge-green",subtitle:"Hanche · Genou · Cheville · Pied",pathologies:{
+    "Hanche — FAI / Intra-articulaire":[
+      {n:"FADIR",d:"Flexion 90°, adduction, rotation interne",p:"Douleur aine = FAI antérieur"},
+      {n:"FABER (Patrick)",d:"Position «4», pression sur genou",p:"Douleur aine/SI"},
+      {n:"Log roll",d:"Rotation int./ext. passive MI en DD",p:"Douleur aine = intra-articulaire"},
+      {n:"Thomas",d:"Flexion max. une hanche, extension l'autre",p:"Absence extension = rétraction psoas"},
+      {n:"Trendelenburg",d:"Appui monopodal, observer bassin",p:"Affaissement = faiblesse moyen fessier"},
+      {n:"Scour test",d:"Flexion + compression axiale + circumduction",p:"Douleur/clic = intra-articulaire"},
+    ],
+    "Hanche — Tendinopathies / BIT":[
+      {n:"Ober",d:"DL, abduction+extension hanche, relâchement",p:"Jambe ne descend pas = rétraction BIT/TFL"},
+      {n:"Noble",d:"Pression épicondyle lat. fémoral, genou 30°",p:"Douleur = syndrome BIT"},
+      {n:"Palpation grand trochanter",d:"Pression directe sur trochanter",p:"Douleur = tendinopathie glutéale"},
+      {n:"Single leg stance (30s)",d:"Appui monopodal 30 secondes",p:"Douleur trochantérienne"},
+      {n:"Renne test",d:"Appui monopodal genou 30–40° flexion",p:"Douleur BIT = épicondyle lat."},
+    ],
+    "Genou — Ligaments croisés":[
+      {n:"Lachman",d:"Genou 20–30° flexion, tiroir antérieur",p:"Tiroir mou = LCA"},
+      {n:"Tiroir antérieur",d:"Genou 90° flexion, translation tibiale ant.",p:"Tiroir > côté sain = LCA"},
+      {n:"Tiroir postérieur",d:"Genou 90° flexion, translation tibiale post.",p:"Tiroir post. = LCP"},
+      {n:"Pivot shift",d:"Extension + valgus + RI, flexion progressive",p:"Ressaut = instabilité rotatoire LCA"},
+      {n:"Sag sign (Godfrey)",d:"Hanches et genoux 90° en DD",p:"Recul tibia = LCP"},
+      {n:"Recurvatum test",d:"Soulèvement gros orteil",p:"Recurvatum + RI = LCP/LCA + PL"},
+      {n:"Dial test",d:"RE tibiale à 30° et 90°",p:"RE > 10° à 30° seul = PLC"},
+    ],
+    "Genou — Ligaments collatéraux":[
+      {n:"Valgus stress (LLI)",d:"Stress valgus à 0° puis 30° flexion",p:"Douleur/laxité médiale = LLI"},
+      {n:"Varus stress (LLE)",d:"Stress varus à 0° puis 30° flexion",p:"Douleur/laxité latérale = LLE"},
+    ],
+    "Genou — Ménisques":[
+      {n:"McMurray",d:"Flexion max., rotation + extension + stress val./var.",p:"Clic/douleur = lésion méniscale"},
+      {n:"Apley grinding",d:"Procubitus, compression axiale + rotation",p:"Douleur compression = ménisque"},
+      {n:"Thessaly (5° et 20°)",d:"Appui monopodal, rotation tronc sur genou fléchi",p:"Douleur/blocage = ménisque"},
+      {n:"Joint line tenderness",d:"Palpation interlignes méd. et lat.",p:"Douleur = ménisque homolatéral"},
+      {n:"Steinmann I",d:"RE forcée genou 90°",p:"Douleur interligne méd. = ménisque int."},
+      {n:"Ege's test",d:"Accroupissement pieds en RI (lat.) ou RE (méd.)",p:"Douleur/clic = ménisque correspondant"},
+      {n:"Childress (duck walk)",d:"Marche accroupie",p:"Douleur/clic = ménisque postérieur"},
+    ],
+    "Genou — Fémoro-patellaire":[
+      {n:"Clarke (patella grind)",d:"Contraction quadriceps contre résistance patellaire",p:"Douleur = syndrome FM-patellaire"},
+      {n:"Appréhension patellaire",d:"Translation latérale passive rotule",p:"Appréhension = instabilité"},
+      {n:"Tilt test patellaire",d:"Bord latéral patellaire soulevé",p:"< 0° = hyperpression latérale"},
+      {n:"Zohlen",d:"Pression patella, contraction quadriceps",p:"Douleur rétro-patellaire"},
+      {n:"J-sign",d:"Observation extension active",p:"Déviation J = maltracking"},
+    ],
+    "Cheville — Ligaments / Syndesmose":[
+      {n:"Tiroir antérieur cheville",d:"Talus ant., tibia fixé, genou 90°",p:"> 10 mm ou > 3 mm côté sain = LTFA"},
+      {n:"Talar tilt (varus)",d:"Stress varus en flexion plantaire",p:"Bascule > 5–10° = LCE"},
+      {n:"Squeeze test (syndesmose)",d:"Compression fibula/tibia à mi-jambe",p:"Douleur distale = syndesmose"},
+      {n:"External rotation stress",d:"RE cheville genou 90°",p:"Douleur syndesmose = entorse haute"},
+      {n:"Cotton test",d:"Translation latérale du talus",p:"Translation > côté sain"},
+      {n:"Dorsiflexion lunge",d:"Fente avant, mesure dorsiflexion",p:"< 10 cm du mur = restriction"},
+    ],
+    "Cheville — Tendon d'Achille":[
+      {n:"Thompson (Simmonds)",d:"Compression mollet en procubitus",p:"Absence flex. plantaire = rupture TA"},
+      {n:"Matles test",d:"Flexion passive genou 90° en procubitus",p:"Pied en dorsiflexion = rupture TA"},
+      {n:"O'Brien (needle)",d:"Aiguille dans tendon proximal",p:"Absence mouvement = rupture"},
+    ],
+    "Pied — Fasciite / Névrome":[
+      {n:"Windlass test",d:"Extension passive gros orteil en appui",p:"Douleur talon/arcade = fasciite"},
+      {n:"Palpation tubercule calcanéen",d:"Pression directe sur tubercule méd.",p:"Douleur = fasciite plantaire"},
+      {n:"Mulder's click",d:"Compression transverse avant-pied + palpation",p:"Clic douloureux = névrome Morton"},
+    ],
+  }},
+  "Tronc & Rachis":{color:"amber",icon:"🦴",iconClass:"icon-tr",badge:"badge-amber",subtitle:"Lombaire · Cervical · Sacro-iliaque · Thorax",pathologies:{
+    "Lombaire — Hernie / Radiculopathie":[
+      {n:"Lasègue (SLR)",d:"Élévation passive MI en extension, DD",p:"Douleur < 60° = irritation radiculaire L4-S1"},
+      {n:"Lasègue croisé",d:"SLR côté sain reproduit douleur côté atteint",p:"Hernie paramédiane (haute spécificité)"},
+      {n:"Bragard",d:"SLR jusqu'au seuil + dorsiflexion",p:"Augmentation douleur = tension dure-mère"},
+      {n:"Slump test",d:"Assis, flexion cerv.+dors.+extension genou",p:"Douleur neuro = tension neurodynamique"},
+      {n:"Kernig",d:"DD, flexion hanche 90°, extension genou",p:"Résistance/douleur = irritation radiculaire"},
+      {n:"Milgram",d:"Double élévation jambes tendues 2 cm, 30s",p:"Douleur = pathologie intra-rachidienne"},
+      {n:"Valsalva lombaire",d:"Effort de poussée abdominale",p:"Augmentation radiculalgie = HIIV"},
+      {n:"FNS (Femoral Nerve Stretch)",d:"Décubitus ventral, flexion genou passive",p:"Douleur face ant. cuisse = L2-L3-L4"},
+    ],
+    "Lombaire — Sténose canalaire":[
+      {n:"Romberg amélioré",d:"Yeux fermés en extension lombaire",p:"Aggravation équilibre = sténose"},
+      {n:"Bicycle test (van Gelderen)",d:"Vélo stationnaire penché vs droit",p:"Douleur extension, soulagé flexion"},
+      {n:"Hyperextension debout",d:"Extension lombaire maintenue 30s",p:"Claudication = sténose"},
+    ],
+    "Lombaire — Instabilité segmentaire":[
+      {n:"Prone instability test",d:"DV, jambes au sol puis levées, pression PA",p:"Douleur réduite jambes levées = instabilité"},
+      {n:"Biering-Sørensen",d:"Maintien horizontalité tronc porte-à-faux",p:"< 200s = facteur de risque"},
+      {n:"ASLR",d:"Élévation active MI à 20 cm",p:"Difficulté/douleur = déficit contrôle moteur"},
+    ],
+    "Cervical — Radiculopathie":[
+      {n:"Spurling",d:"Inclinaison + rotation + compression axiale",p:"Reproduction radiculalgie = compression"},
+      {n:"Distraction cervicale",d:"Traction axiale manuelle douce",p:"Soulagement radiculalgie"},
+      {n:"Valsalva cervical",d:"Effort de poussée abdominale",p:"Augmentation radiculalgie = HIIV cerv."},
+      {n:"ULNT 1–4 (Elvey)",d:"Mise en tension progressive plexus brachial",p:"Reproduction symptômes = tension neuro"},
+      {n:"Bakody",d:"Main sur tête, abduction épaule",p:"Soulagement = foraminale C5-C6"},
+      {n:"Arm squeeze test",d:"Pression tiers moyen du bras",p:"Douleur = radiculopathie C5-C6"},
+    ],
+    "Cervical — Artère vertébrale / AA":[
+      {n:"De Kleyn",d:"Extension + rotation cervicale soutenue 30s",p:"Vertiges, nystagmus = insuffisance VB"},
+      {n:"Hautant",d:"Bras tendus, yeux fermés, rotation cerv.",p:"Déviation asymétrique = compromis vasc."},
+      {n:"Sharp-Purser",d:"Flexion cerv. + pression post. sur C2",p:"Ressaut/soulagement = instabilité AA"},
+    ],
+    "Sacro-iliaque":[
+      {n:"FABER / Patrick",d:"Position «4», pression sur genou",p:"Douleur SI homolatérale"},
+      {n:"Distraction (gapping)",d:"Pression divergente EIAS en DD",p:"Douleur SI = dysfonction"},
+      {n:"Compression",d:"Pression convergente crêtes iliaques DL",p:"Douleur SI"},
+      {n:"Thigh thrust",d:"Poussée postérieure fémorale, hanche 90°",p:"Douleur SI homolatérale"},
+      {n:"Gaenslen",d:"MI en hyperextension pendant la table",p:"Douleur SI"},
+      {n:"Stork test (Gillet)",d:"Appui monopodal, flexion hanche, palpation EIPS",p:"EIPS ne descend pas = blocage SI"},
+      {n:"Yeoman",d:"DV, flexion genou + extension hanche",p:"Douleur ant. SI = lig. sacro-iliaque ventral"},
+      {n:"Cluster Laslett (≥3/5)",d:"Distraction+Thigh thrust+Gaenslen+Compression+Sacral thrust",p:"≥ 3 positifs = haute probabilité SI (Se 91%, Sp 78%)"},
+    ],
+    "Thorax / Côtes":[
+      {n:"Compression thoracique",d:"Pression AP puis latérale thorax",p:"Douleur à distance = fracture côte"},
+      {n:"Adam (scoliose)",d:"Flexion antérieure tronc, observation",p:"Gibbosité = scoliose structurale"},
+      {n:"Côte flottante",d:"Mobilisation 11e/12e côtes",p:"Douleur/ressaut = syndrome côte flottante"},
+      {n:"Spring test thoracique",d:"Pression PA sur processus épineux",p:"Raideur/douleur = dysfonction facettaire"},
+    ],
+  }}
+};
+
+let currentRegion="Membre supérieur";
+let openPathos=new Set();
+let searchQ="";
+
+function isMobile(){return window.innerWidth<=700}
+
+function countTests(r){return Object.values(DB[r].pathologies).reduce((s,a)=>s+a.length,0)}
+
+function formatTitle(r){
+  if(r==="Membre supérieur")return"Membre <em>supérieur</em>";
+  if(r==="Membre inférieur")return"Membre <em>inférieur</em>";
+  if(r==="Tronc & Rachis")return"Tronc <em>&amp; Rachis</em>";
+  return r;
+}
+
+function renderSidenav(){
+  const nav=document.getElementById("sidenav");
+  let h="";
+  Object.entries(DB).forEach(([region,data])=>{
+    h+=`<div class="nav-section">${region}</div>`;
+    Object.entries(data.pathologies).forEach(([patho,tests])=>{
+      const key=region+"|"+patho;
+      const label=patho.replace(/^.*?—\s*/,'');
+      const active=!searchQ&&currentRegion===region;
+      h+=`<div class="nav-item${active?' active':''}" onclick="setRegion('${region.replace(/'/g,"\\'")}','${key.replace(/'/g,"\\'")}')"><span class="dot"></span><span style="flex:1">${label}</span><span class="nav-count">${tests.length}</span></div>`;
+    });
+  });
+  nav.innerHTML=h;
+}
+
+function renderBottomNav(){
+  const nav=document.getElementById("bottom-nav");
+  const icons={"Membre supérieur":"💪","Membre inférieur":"🦵","Tronc & Rachis":"🦴"};
+  const labels={"Membre supérieur":"Sup.","Membre inférieur":"Inf.","Tronc & Rachis":"Tronc"};
+  nav.innerHTML=Object.keys(DB).map(r=>`<button class="bnav-item${!searchQ&&currentRegion===r?' active':''}" onclick="setRegion('${r.replace(/'/g,"\\'")}')"><span class="bnav-icon">${icons[r]}</span><span>${labels[r]}</span></button>`).join('');
+}
+
+function renderStats(){
+  const bar=document.getElementById("stats-bar");
+  if(searchQ){bar.innerHTML="";return;}
+  const total=countTests(currentRegion);
+  const pathos=Object.keys(DB[currentRegion].pathologies).length;
+  bar.innerHTML=`<div class="stat-pill"><strong>${total}</strong><span>tests</span></div><div class="stat-pill"><strong>${pathos}</strong><span>pathologies</span></div>`;
+}
+
+function renderContent(){
+  const c=document.getElementById("content");
+  if(searchQ){
+    document.getElementById("page-title").innerHTML="Résultats de <em>recherche</em>";
+    document.getElementById("page-subtitle").textContent="Recherche : «\u00a0"+searchQ+"\u00a0»";
+  } else {
+    document.getElementById("page-title").innerHTML=formatTitle(currentRegion);
+    document.getElementById("page-subtitle").textContent=DB[currentRegion].subtitle;
+  }
+  const regions=searchQ?Object.keys(DB):[currentRegion];
+  let html="";let total=0;
+  regions.forEach(region=>{
+    const data=DB[region];
+    let rh="";
+    Object.entries(data.pathologies).forEach(([patho,tests])=>{
+      const filtered=searchQ?tests.filter(t=>t.n.toLowerCase().includes(searchQ)||t.d.toLowerCase().includes(searchQ)||t.p.toLowerCase().includes(searchQ)||patho.toLowerCase().includes(searchQ)):tests;
+      if(!filtered.length)return;
+      total+=filtered.length;
+      const key=region+"|"+patho;
+      const open=openPathos.has(key)||!!searchQ;
+      rh+=`<div class="patho-block"><div class="patho-header" onclick="togglePatho('${key.replace(/'/g,"\\'")}')"><div class="patho-header-left"><div class="patho-icon ${data.iconClass}">${data.icon}</div><div><div class="patho-name">${patho}</div><div class="patho-sub">${region}</div></div></div><div class="patho-hr"><span class="badge ${data.badge}">${filtered.length}t</span><svg class="chevron${open?' open':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div></div>${open?`<div class="tests-table"><div class="table-head"><span>Test</span><span>Procédure</span><span>Positivité</span></div>${filtered.map(t=>`<div class="test-row"><span class="test-name">${t.n}</span><span class="test-desc">${t.d}</span><span class="test-pos">${t.p}</span></div>`).join('')}</div>`:''}</div>`;
+    });
+    if(rh){
+      if(searchQ)html+=`<div class="region-label">${region}</div>`;
+      html+=rh;
+    }
+  });
+  if(!html)html=`<div class="empty-state"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><p>Aucun résultat pour «\u00a0${searchQ}\u00a0»</p></div>`;
+  if(searchQ&&total>0)document.getElementById("page-subtitle").textContent=`${total} test${total>1?'s':''} trouvé${total>1?'s':''}`;
+  c.innerHTML=html;
+}
+
+function setRegion(r,key){
+  currentRegion=r;openPathos.clear();
+  if(key)openPathos.add(key);
+  searchQ="";
+  document.getElementById("search-desktop").value="";
+  document.getElementById("search-mobile").value="";
+  renderSidenav();renderBottomNav();renderStats();renderContent();
+  document.getElementById("main-content").scrollTo(0,0);
+  window.scrollTo(0,0);
+}
+
+function togglePatho(key){
+  if(openPathos.has(key))openPathos.delete(key);else openPathos.add(key);
+  renderContent();
+}
+
+function onSearch(val,src){
+  searchQ=val.toLowerCase().trim();
+  if(src==='mobile')document.getElementById("search-desktop").value=val;
+  else document.getElementById("search-mobile").value=val;
+  renderSidenav();renderBottomNav();renderStats();renderContent();
+}
+
+// Service worker pour fonctionnement hors ligne
+if('serviceWorker' in navigator){
+  const sw=`
+self.addEventListener('install',e=>{e.waitUntil(caches.open('kine-v1').then(c=>c.addAll(['./'])))});
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./'))))});
+`;
+  const blob=new Blob([sw],{type:'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+
+renderSidenav();renderBottomNav();renderStats();renderContent();
+</script>
+</body>
+</html>
